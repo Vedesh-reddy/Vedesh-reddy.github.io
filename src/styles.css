@@ -523,6 +523,8 @@ button { font: inherit; }
   transition: border-color .2s, background-color .2s;
 }
 .cta__field input:focus, .cta__field textarea:focus { border-color: var(--black); background: var(--white); }
+.cta__captcha { margin-top: 22px; min-height: 78px; }
+.cta__captcha iframe { max-width: 100%; }
 .cta__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .cta__fail { margin-top: 16px; color: #b42318; font-weight: 500; }
 .cta__fail a { color: inherit; }

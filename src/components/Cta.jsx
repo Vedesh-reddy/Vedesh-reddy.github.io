@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { highlights, profile } from '../data.js'
 import Icon from './Icon.jsx'
 import { PaperPlane } from './Deco.jsx'
+import HCaptcha from '@hcaptcha/react-hcaptcha'
 
 // Messages are delivered by Web3Forms (free) when VITE_WEB3FORMS_KEY is set in .env.
 // Without a key, the form falls back to opening the visitor's email app with everything filled in.
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY
+// Web3Forms' shared hCaptcha site key for free plans (public by design). Enable hCaptcha on the form in the Web3Forms dashboard.
+const HCAPTCHA_SITEKEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2'
 
 const TOPICS = ['Full-time role', 'SFCC project', 'Freelance / contract', 'Just saying hi']
 const MAX = 1000
@@ -31,7 +34,9 @@ export default function Cta() {
   const [bot, setBot] = useState('')
   const [error, setError] = useState('')
   const [copied, setCopied] = useState(false)
+  const [token, setToken] = useState('')
   const nameRef = useRef(null)
+  const captchaRef = useRef(null)
   const suggestion = suggestFor(email)
   const open = step !== 'email'
 
@@ -62,6 +67,10 @@ export default function Cta() {
       return
     }
     if (bot) return // spam bot filled the hidden field
+    if (ACCESS_KEY && !token) {
+      setError('Tick the “I am human” check above the send button, then send again.')
+      return
+    }
     setError('')
 
     if (!ACCESS_KEY) {
@@ -84,6 +93,7 @@ export default function Cta() {
           topic,
           message: message.trim(),
           botcheck: '',
+          'h-captcha-response': token,
         }),
       })
       const data = await res.json().catch(() => ({}))
@@ -91,6 +101,10 @@ export default function Cta() {
       setStep('sent')
     } catch {
       setStep('error')
+    } finally {
+      // Each captcha token works once, so always ask for a fresh one.
+      captchaRef.current?.resetCaptcha()
+      setToken('')
     }
   }
 
@@ -100,6 +114,7 @@ export default function Cta() {
     setMessage('')
     setTopic(TOPICS[0])
     setError('')
+    setToken('')
   }
 
   const copyEmail = async () => {
@@ -196,6 +211,19 @@ export default function Cta() {
                   </label>
 
                   <input className="cta__trap" type="text" name="botcheck" tabIndex={-1} autoComplete="off" value={bot} onChange={(e) => setBot(e.target.value)} aria-hidden="true" />
+
+                  {ACCESS_KEY && (
+                    <div className="cta__captcha">
+                      <HCaptcha
+                        ref={captchaRef}
+                        sitekey={HCAPTCHA_SITEKEY}
+                        reCaptchaCompat={false}
+                        onVerify={(t) => { setToken(t); setError('') }}
+                        onExpire={() => setToken('')}
+                        onError={() => setToken('')}
+                      />
+                    </div>
+                  )}
 
                   {step === 'error' && (
                     <p className="cta__fail" role="alert">
