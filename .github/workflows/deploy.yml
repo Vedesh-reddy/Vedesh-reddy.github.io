@@ -28,6 +28,7 @@ jobs:
         env:
           VITE_WEB3FORMS_KEY: ${{ secrets.VITE_WEB3FORMS_KEY }}
           VITE_CLARITY_ID: ${{ secrets.VITE_CLARITY_ID }}
+          VITE_NTFY_TOPIC: ${{ secrets.VITE_NTFY_TOPIC }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
