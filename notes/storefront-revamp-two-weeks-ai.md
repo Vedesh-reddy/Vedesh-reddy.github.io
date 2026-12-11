@@ -1,47 +1,60 @@
 ---
-title: Shipping a storefront revamp in two weeks with AI coding tools
+title: A storefront revamp in two weeks with AI coding tools
 slug: storefront-revamp-two-weeks-ai
 date: 2026-12-11
-summary: How I used GitHub Copilot and Claude Code to rebuild PLP, PDP, cart, checkout, login and header on SFCC in two weeks, without cutting corners on quality or security.
+summary: What it took to rebuild PLP, PDP, cart, checkout, login and header on SFCC in two weeks with GitHub Copilot and Claude Code, without trading away quality or security.
 tags: SFCC, AI, Claude Code, GitHub Copilot
 draft: true
 ---
 
-On the beYon by Titan storefront I was asked to revamp most of the shopping journey: the **product listing page, product detail page, cart, checkout, login and header**. The deadline was **two weeks**.
+On the **beYon by Titan** storefront I delivered a major revamp based on the client's requirements: the **product listing page, product detail page, cart, checkout, login and header**, in **two weeks**.
 
-We shipped on time, and the work passed review by the architects and tech leads. AI tools were a big reason that was possible, but not in the "let the AI write the site" way people imagine. Here's what actually worked.
+It shipped on the committed timeline. Code quality and security standards held, bugs stayed low, and the implementation was reviewed and verified by architects and technical leads. **GitHub Copilot** and **Claude Code** were a big part of how that was possible.
 
-## Plan by module, not by file
+AI tools don't make a deadline like that easy on their own. Here's what makes them work on a real commerce project.
 
-Before touching code I split the revamp into the six modules and listed, for each one, what was changing in the design, which base templates and controllers it touched, and what could break (checkout and login get extra care).
+## Plan by module
 
-That list became the plan I worked through every day, and it doubled as context I could hand to the AI tools. A tool that knows *"we're changing the PDP price block and the variation swatches, and must not touch the add-to-cart logic"* gives far better help than one asked to "redesign the PDP".
+Six modules in two weeks only works if each one is clearly scoped before any code is written:
 
-## What I used each tool for
+<div class="flow">
+  <div><b>Scope</b><span>What changes per module</span></div>
+  <i>→</i>
+  <div><b>Build</b><span>With AI assistance</span></div>
+  <i>→</i>
+  <div><b>Review</b><span>Every line, by a human</span></div>
+  <i>→</i>
+  <div><b>Test</b><span>On a sandbox</span></div>
+</div>
 
-**GitHub Copilot** lived in my editor for the small, constant stuff: finishing ISML markup, repetitive SCSS, client-side JavaScript for swatches and quantity controls, and test data. It's fastest when you already know exactly what you're writing.
+For each module, write down what changes in the design, which templates and controllers it touches, and what must not break. Checkout and login deserve the most care. That plan is also the best context you can give an AI tool: "change the PDP price block and swatches, don't touch add-to-cart" gets far better help than "redesign the PDP".
 
-**Claude Code** handled the bigger, multi-file work: reading the existing cartridge structure before suggesting changes, extending base controllers instead of copying them, refactoring a template into smaller includes, and explaining unfamiliar parts of the codebase. I gave it our project conventions up front: extend with `module.superModule`, Bootstrap utilities before custom CSS, kebab-case selectors, and no business logic in templates.
+## Use each tool for what it's good at
 
-## The rules that kept quality and security intact
+- **GitHub Copilot** is strongest inline, for the many small pieces: markup, styles, client-side scripts and repetitive code you already know how to write.
+- **Claude Code** is strongest on multi-file work: reading the existing cartridge structure before changing it, extending base controllers instead of copying them, and refactoring large templates into smaller includes.
 
-Speed only counts if what you ship is solid. These are the rules I didn't bend:
+Give both tools your project's conventions up front, such as how you extend SFRA, your naming rules and your CSS approach. Generated code then fits the codebase instead of fighting it.
 
-- **I read every diff.** Nothing generated went in unreviewed. If I couldn't explain a line, it didn't ship.
-- **Extend, don't fork.** Base cartridges stayed untouched. Overriding a whole controller to change one thing is the classic shortcut that makes future upgrades painful.
-- **Security stays server-side.** Prices, totals and promotions are calculated on the server, forms keep CSRF protection, and login and checkout changes were tested for both the happy path and the failure paths.
-- **No secrets in prompts.** Credentials, customer data and client-internal details never went into an AI tool.
-- **Linting and accessibility on every change.** ESLint, stylelint and the ISML linter ran before every commit, and I checked keyboard navigation and labels on the new header, forms and checkout steps.
-- **Test on a real sandbox.** Each module was tested on an on-demand sandbox with realistic catalog data before review, including variations, out-of-stock items and promotions.
+## Speed without cutting corners
 
-## What the two weeks looked like
+Fast delivery only counts if the result is solid. These rules matter most:
 
-The first two days went to planning and a working skeleton of every page, so design questions came up early. The middle of the project was module-by-module: build, self-review, test on the sandbox, then share for feedback. The last days were for cross-page testing (does the header work on every page, does the cart update correctly from PLP and PDP), fixing what review found, and handover.
+- **Review every generated line.** If you can't explain it, don't ship it.
+- **Extend, don't fork.** Leave base cartridges untouched. Overriding a whole controller to change one thing is the shortcut that hurts every future upgrade.
+- **Keep security on the server.** Prices, totals and promotions are calculated server-side, forms keep CSRF protection, and login and checkout are tested for failure paths, not just the happy path.
+- **Keep sensitive data out of prompts.** No credentials, customer data or client-internal details.
+- **Ship modules one at a time.** Small, reviewable changes every few days are easier to verify than one giant change at the end.
 
-Keeping each module shippable on its own meant reviewers saw progress every couple of days instead of one huge change at the end.
+## What AI changed, and what it didn't
 
-## What I learned
+AI tools made the repetitive and structural work much faster, which left more time for the parts that need judgement: checkout edge cases, cross-page testing and review feedback.
 
-AI tools didn't replace knowing SFCC. They made me faster at the parts I already understood, and that's exactly why the review rules matter. The speed came from **clear plans, good context and fast feedback loops**. The quality came from not skipping the reviews, tests and security checks just because the code arrived quickly.
+They didn't replace knowing SFCC. The speed comes from clear plans and fast feedback loops. The quality comes from not skipping review, testing and security checks just because the code arrived quickly.
 
-If you're trying this on your own project, start small: let the tool scaffold one template or one controller extension, review it as carefully as a teammate's pull request, and build trust from there.
+## Takeaways
+
+- Scope every module before writing code, and reuse that scope as AI context.
+- Copilot for inline speed, Claude Code for multi-file structure.
+- Review AI output like a teammate's pull request.
+- Deliver in small, verified pieces, and treat checkout and login with extra care.

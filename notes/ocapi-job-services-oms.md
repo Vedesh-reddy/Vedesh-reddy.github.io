@@ -1,108 +1,98 @@
 ---
-title: How I build OMS integrations with job services on SFCC
+title: "SFCC and OMS integration: a practical guide to job services"
 slug: ocapi-job-services-oms
 date: 2026-12-11
-summary: Why order sync with an OMS belongs in jobs, not in checkout, and the patterns I rely on to keep it reliable on Salesforce B2C Commerce.
+summary: How to move orders and status updates between Salesforce B2C Commerce and an order management system without slowing checkout or losing orders.
 tags: SFCC, OCAPI, OMS, Jobs
 draft: true
 ---
 
-On two of the storefronts I work on, a big part of my job has been the connection between Salesforce B2C Commerce and the client's **order management system (OMS)**. Orders placed on the storefront have to reach the OMS, and status changes coming back from the OMS have to land on the order the customer sees in their account.
+On two jewellery storefronts, **C. Krishniah Chetty** and **Khazana**, a large part of my work has been the link between Salesforce B2C Commerce (SFCC) and the order management system (OMS): building custom job services, OCAPI-based integrations, and supporting them in production.
 
-Here is how I approach that work and the rules I follow to keep it reliable.
+This post is the guide I'd give someone starting on the same kind of work.
 
-## Keep the OMS out of checkout
+## The shape of an OMS integration
 
-The tempting option is to call the OMS straight from the order-placement flow. I avoid that. If the OMS is slow or down, the shopper's checkout becomes slow or broken, and a temporary outage turns into lost orders.
+Two flows run in opposite directions:
 
-Instead, checkout only places the order in SFCC and marks it ready for export. A **job** picks it up afterwards and does the integration work. That gives you:
+<div class="flow">
+  <div><b>Storefront</b><span>Order placed, marked ready</span></div>
+  <i>→</i>
+  <div><b>SFCC job</b><span>Sends ready orders</span></div>
+  <i>→</i>
+  <div><b>OMS</b><span>Fulfils the order</span></div>
+  <i>→</i>
+  <div><b>OCAPI</b><span>Status comes back</span></div>
+</div>
 
-- a checkout that does not depend on another system being up,
-- a natural place for retries, and
-- a clear log of what was sent and when.
+- **Outbound:** new orders go from SFCC to the OMS.
+- **Inbound:** the OMS sends status, shipping and sometimes inventory updates back to SFCC.
 
-## Two directions, two patterns
+The golden rule for both: **checkout must never wait on the OMS.**
 
-**SFCC to OMS (outbound).** A custom job step finds orders that are ready, sends each one to the OMS through the Service Framework, and marks it as exported only after the OMS confirms.
+## Outbound: let a job do the sending
 
-**OMS to SFCC (inbound).** The OMS needs to update order and shipping status. This is where **OCAPI** comes in: the OMS calls SFCC's Data API with its own API client and only the permissions it needs. A common setup is letting the OMS trigger a specific SFCC job through the Data API's job executions endpoint, so the heavy lifting still happens inside a job on the SFCC side.
+If checkout called the OMS directly, every OMS slowdown would become a checkout slowdown, and every outage would put orders at risk. Instead:
 
-## The outbound job, step by step
+1. Checkout places the order in SFCC as normal. Its export status is `READY`.
+2. A scheduled **custom job step** finds `READY` orders and sends them through the Service Framework.
+3. Only when the OMS confirms is the order marked `EXPORTED`. Anything that failed stays `READY`, so the next run retries it automatically.
 
-I use a **chunk-oriented** job step for order export: it reads orders one at a time, prepares each payload, and writes in small chunks, with progress you can see in Business Manager.
+A chunk-oriented step suits this well: it processes orders in small batches and shows progress in Business Manager.
 
 ```javascript
-'use strict';
-
-var OrderMgr = require('dw/order/OrderMgr');
-var Order = require('dw/order/Order');
-var Transaction = require('dw/system/Transaction');
-var Logger = require('dw/system/Logger');
-var omsService = require('*/cartridge/scripts/services/omsService');
-
-var log = Logger.getLogger('oms-order-export', 'oms');
-var orders;
-
-exports.beforeStep = function () {
-    orders = OrderMgr.searchOrders('exportStatus = {0}', 'creationDate asc', Order.EXPORT_STATUS_READY);
-};
-
-exports.getTotalCount = function () {
-    return orders.count;
-};
-
-exports.read = function () {
-    return orders.hasNext() ? orders.next() : undefined;
-};
-
-exports.process = function (order) {
-    return { order: order, payload: omsService.buildPayload(order) };
-};
-
 exports.write = function (items) {
     for (var i = 0; i < items.size(); i++) {
         var item = items.get(i);
-        // The OMS call stays outside the transaction; only the status update is transactional.
+        // Call the OMS outside any transaction; only the status update is transactional.
         var result = omsService.sendOrder(item.payload);
 
         if (result.ok) {
             Transaction.wrap(function () {
                 item.order.setExportStatus(Order.EXPORT_STATUS_EXPORTED);
             });
-        } else {
-            log.warn('OMS export failed for order {0}: {1}', item.order.orderNo, result.errorMessage);
         }
-    }
-};
-
-exports.afterStep = function () {
-    if (orders) {
-        orders.close();
     }
 };
 ```
 
-A few details matter more than the code itself:
+Three details in those few lines do most of the work:
 
-- **Never call a service inside a transaction.** If the call hangs, you hold a database transaction open. Call first, then update the order in its own short transaction.
-- **Only mark success after the OMS confirms.** Failed orders stay `READY` and are picked up again on the next run. That is the retry, for free.
-- **Make the receiving side idempotent.** If a timeout happens after the OMS saved the order but before SFCC marked it exported, the same order will be sent again. Sending the order number as the unique key lets the OMS ignore duplicates.
-- **Close what you open.** The order iterator is closed in `afterStep`, and anything else that can leak gets closed on failure too.
+- **No service call inside a transaction.** A slow call would hold a database transaction open.
+- **Success is recorded only after confirmation.** Failures stay retryable without extra code.
+- **Duplicates are expected.** If the OMS saved an order but the confirmation timed out, the order will be sent again. The OMS should use the order number as a unique key and ignore repeats.
 
-## Services, not raw HTTP
+## Inbound: OCAPI for updates from the OMS
 
-Every OMS call goes through `LocalServiceRegistry` with a service defined in Business Manager. That gives you timeouts, a circuit breaker so a dead OMS doesn't get hammered, and communication logs, without writing any of it yourself. Credentials live in the service credential, never in code.
+For updates coming back, the OMS talks to SFCC through **OCAPI**:
 
-Logs need care: order payloads contain customer names, addresses and phone numbers. I use `filterLogMessage` to mask personal data, and keep log messages to order numbers and statuses.
+- Give the OMS **its own API client** with only the resources and methods it needs. Never share credentials between systems.
+- The OMS can update data directly, or trigger an SFCC job through the Data API's job executions resource, so heavy processing still runs as a job inside SFCC.
+- **Never move an order backwards.** A late "processing" message must not overwrite "shipped". Compare before you update.
 
-## Debugging in production
+## Use the Service Framework for every call
 
-Most integration bugs I've fixed came down to one of three things:
+Each OMS call goes through `LocalServiceRegistry` with a service configured in Business Manager. That gives you timeouts, a circuit breaker (so a failing OMS isn't hammered on every run), and communication logs, without writing any of it yourself.
 
-1. **Data the OMS didn't expect,** like an empty address line or a product the OMS didn't know about. Validating the payload in `process` and logging the order number makes these quick to find.
-2. **Orders stuck in `READY`.** Usually a service that started failing quietly. A Business Manager alert on job failures, plus the service's own logs, catches this early.
-3. **Status updates arriving out of order.** The inbound side should never move an order *backwards* (for example, from shipped to processing). A simple check before updating saves a lot of confused customers.
+Two habits that pay off:
 
-## What I'd tell someone starting out
+- Keep **credentials in the service credential**, never in code.
+- Mask customer data in logs with `filterLogMessage`. Order payloads contain names, addresses and phone numbers; logs only need the order number and status.
 
-Keep checkout simple, push integration work into jobs, let failures stay retryable, and make every message safe to send twice. OMS integrations are rarely hard because of the code. They're hard because two systems have to agree on the state of every order, and these habits are what keep them in agreement.
+## Where production issues usually come from
+
+| Symptom | Usual cause | What helps |
+|---|---|---|
+| Orders stuck in `READY` | The OMS service failing quietly | Alerts on job failures and service errors |
+| OMS rejects an order | Data it didn't expect, like an empty address line or an unknown SKU | Validate the payload before sending, log the order number |
+| Wrong status on My Account | Updates arriving out of order | Only allow forward status changes |
+| Same order twice in the OMS | Retry after a timeout | Order number as an idempotency key |
+
+## Takeaways
+
+- Keep checkout independent of the OMS. Push integration work into jobs.
+- Mark success only after the other system confirms, so failures retry on their own.
+- Make every message safe to send twice.
+- Give each integration its own credentials and least-privilege permissions.
+
+Integrations rarely fail because of hard code. They fail when two systems disagree about the state of an order, and these patterns keep them in agreement.

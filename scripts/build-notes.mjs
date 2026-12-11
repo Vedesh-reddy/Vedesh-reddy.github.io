@@ -29,7 +29,7 @@ function parse(file) {
   const meta = {}
   for (const line of m[1].split('\n')) {
     const i = line.indexOf(':')
-    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim()
+    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^"(.*)"$/, '$1')
   }
   return {
     ...meta,
@@ -80,6 +80,14 @@ article strong{font-weight:650}
 article code{font:500 .88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--paper);border:1px solid var(--line);padding:1px 6px}
 article pre{background:var(--code);color:#e5e5e5;padding:18px 20px;overflow:auto;border-left:3px solid var(--orange);line-height:1.6;font-size:.86rem}
 article pre code{background:none;border:0;padding:0;color:inherit}
+article table{width:100%;border-collapse:collapse;margin:24px 0;font-size:.95rem;display:block;overflow-x:auto}
+article th,article td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{font:700 .9rem Inter,sans-serif;border-bottom:2px solid var(--fg)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:26px 0;padding:18px;background:var(--paper);border:1px solid var(--line)}
+.flow div{flex:1 1 130px;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--orange)}
+.flow b{display:block;font:700 1rem Urbanist,sans-serif}.flow span{display:block;font-size:.86rem;color:var(--muted);line-height:1.4;margin-top:4px}
+.flow i{align-self:center;font-style:normal;font-weight:700;color:var(--orange)}
+@media (max-width:600px){.flow{flex-direction:column}.flow div{flex:none}.flow i{transform:rotate(90deg);align-self:center}}
 article blockquote{margin:24px 0;padding:12px 18px;border-left:3px solid var(--orange);background:var(--paper)}
 .end{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:28px 0 64px;border-top:1px solid var(--line)}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 1rem Urbanist,sans-serif;text-decoration:none}
