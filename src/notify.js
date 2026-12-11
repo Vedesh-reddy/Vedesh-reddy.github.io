@@ -76,6 +76,7 @@ const ACTIONS = {
   resume_download: ['Résumé downloaded', 'inbox_tray', 4],
   contact_sent: ['Contact form sent. Check your email!', 'email', 5],
   storefront_click: ['Storefront link opened', 'shopping', 3],
+  case_study_open: ['Case study opened', 'mag', 3],
 }
 
 // Alerts for key actions (called from analytics.track).

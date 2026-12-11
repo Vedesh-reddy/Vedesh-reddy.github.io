@@ -13,6 +13,7 @@ import Footer from './components/Footer.jsx'
 import useMotion from './motion.js'
 import BackToTop from './components/BackToTop.jsx'
 import ResumeModal from './components/ResumeModal.jsx'
+import ProjectModal from './components/ProjectModal.jsx'
 
 export default function App() {
   useMotion()
@@ -36,6 +37,7 @@ export default function App() {
       <Footer />
       <BackToTop />
       <ResumeModal />
+      <ProjectModal />
     </>
   )
 }

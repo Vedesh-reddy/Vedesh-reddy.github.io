@@ -7,8 +7,10 @@ export const profile = {
   email: 'jangavedeshreddy@gmail.com',
   github: 'https://github.com/Vedesh-reddy',
   githubHandle: 'Vedesh-reddy',
+  // Paste your LinkedIn profile URL here to show LinkedIn links across the site.
+  linkedin: '',
   resume: '/Vedesh-Reddy-Janga-Resume.pdf',
-  photo: '/vedesh.png',
+  photo: '/vedesh.webp',
 }
 
 export const certification = {
@@ -84,6 +86,13 @@ export const experience = [
 export const projects = [
   {
     name: 'C. Krishniah Chetty',
+    built: [
+      'Secure login with OTP-based authentication',
+      'My Account modules and a customised checkout',
+      'Abandoned-cart workflows',
+      'Payment gateway and third-party integrations over REST, SOAP and OAuth 2.0',
+      'Scheduled jobs for recurring commerce operations',
+    ],
     domain: 'ckcjewellers.com',
     url: 'https://www.ckcjewellers.com',
     category: 'Fine jewellery',
@@ -94,6 +103,12 @@ export const projects = [
   },
   {
     name: 'Manyavar & Mohey',
+    built: [
+      'Storefront feature work on Salesforce Commerce Cloud (SFRA)',
+      'Listing and product page development',
+      'Page Designer content components',
+      'Bug fixes and production support',
+    ],
     domain: 'manyavar.com',
     url: 'https://www.manyavar.com',
     category: 'Ethnic wear',
@@ -104,6 +119,11 @@ export const projects = [
   },
   {
     name: 'beYon by Titan',
+    built: [
+      'Storefront feature work on Salesforce Commerce Cloud (SFRA)',
+      'Product listing and product detail page work',
+      'Fixes and production support',
+    ],
     domain: 'beyon.co.in',
     url: 'https://www.beyon.co.in',
     category: 'Lab-grown diamonds',
@@ -114,6 +134,12 @@ export const projects = [
   },
   {
     name: 'Pothys Swarna Mahal',
+    built: [
+      'Responsive storefront templates and ISML components',
+      'Page Designer modules',
+      'Controllers, middleware and hooks for checkout and order processing',
+      'Scheduled jobs, REST/SOAP integrations and payment workflows',
+    ],
     domain: 'pothysswarnamahal.com',
     url: 'https://www.pothysswarnamahal.com',
     category: 'Gold & diamond',
@@ -124,6 +150,12 @@ export const projects = [
   },
   {
     name: 'Khazana Jewellery',
+    built: [
+      '25+ responsive static pages',
+      '30+ reusable Page Designer components',
+      'Dynamic site pages and backend workflows',
+      'Custom integrations and content-delivery performance tuning',
+    ],
     domain: 'khazanajewellery.com',
     url: 'https://www.khazanajewellery.com',
     category: 'Gold jewellery',

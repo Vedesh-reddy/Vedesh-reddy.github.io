@@ -19,12 +19,13 @@ export default function CertBadge({ variant = 'hero' }) {
     )
   }
   return (
-    <a className="cert cert--hero" href={c.certificate} target="_blank" rel="noreferrer" data-track="certificate_view" data-track-label="hero" aria-label={`${c.issuer} ${c.title}, view certificate`}>
+    <a className="cert cert--hero" href={c.certificate} target="_blank" rel="noreferrer" data-track="certificate_view" data-track-label="hero">
       <img src={c.badge} alt="" width="56" height="54" />
       <span>
         <span className="cert__issuer">{c.issuer}</span>
         <span className="cert__title">{c.title}</span>
       </span>
+      <span className="sr-only"> (opens the certificate)</span>
     </a>
   )
 }

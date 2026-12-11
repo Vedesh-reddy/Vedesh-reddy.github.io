@@ -26,6 +26,7 @@ export default function Footer() {
           <div className="footer__col">
             <h3>Elsewhere</h3>
             <ul>
+              {profile.linkedin && <li><a href={profile.linkedin} target="_blank" rel="noreferrer" data-track="linkedin_click" data-track-label="footer">LinkedIn <Icon name="arrow" size={14} /></a></li>}
               <li><a href={profile.github} target="_blank" rel="noreferrer" data-track="github_click" data-track-label="footer">GitHub <Icon name="arrow" size={14} /></a></li>
               <li><button type="button" className="footer__linkbtn" onClick={openResume}>Résumé <Icon name="arrow" size={14} /></button></li>
               <li><a href={certification.certificate} target="_blank" rel="noreferrer">Certificate <Icon name="arrow" size={14} /></a></li>

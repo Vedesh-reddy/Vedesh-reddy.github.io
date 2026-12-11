@@ -58,8 +58,9 @@ export default function Nav() {
   return (
     <header className={`nav${dark && !open ? ' nav--dark' : ''}${open ? ' is-open' : ''}`}>
       <div className="nav__bar">
-        <a href="#home" className="nav__brand" aria-label="Vedesh Reddy, home">
+        <a href="#home" className="nav__brand">
           <Logo />
+          <span className="sr-only">, back to top</span>
         </a>
         <nav className="nav__links" aria-label="Primary">{all.map(link)}</nav>
         <button type="button" className="btn btn--outline nav__resume" onClick={openResume}>

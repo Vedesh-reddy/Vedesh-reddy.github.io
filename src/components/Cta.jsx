@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { highlights, profile } from '../data.js'
 import Icon from './Icon.jsx'
 import { PaperPlane } from './Deco.jsx'
-import HCaptcha from '@hcaptcha/react-hcaptcha'
+const HCaptcha = lazy(() => import('@hcaptcha/react-hcaptcha'))
 import { track } from '../analytics.js'
 
 // Messages are delivered by Web3Forms (free) when VITE_WEB3FORMS_KEY is set in .env.
@@ -219,6 +219,7 @@ export default function Cta() {
 
                   {ACCESS_KEY && (
                     <div className="cta__captcha">
+                      <Suspense fallback={<p className="cta__captcha-wait">Loading the human check…</p>}>
                       <HCaptcha
                         ref={captchaRef}
                         sitekey={HCAPTCHA_SITEKEY}
@@ -227,6 +228,7 @@ export default function Cta() {
                         onExpire={() => setToken('')}
                         onError={() => setToken('')}
                       />
+                      </Suspense>
                     </div>
                   )}
 
@@ -267,6 +269,11 @@ export default function Cta() {
         <div className="cta__direct">
           <span>Prefer email?</span>
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          {profile.linkedin && (
+            <a className="cta__copy" href={profile.linkedin} target="_blank" rel="noreferrer" data-track="linkedin_click" data-track-label="contact">
+              <Icon name="linkedin" size={14} /> LinkedIn
+            </a>
+          )}
           <button type="button" className="cta__copy" onClick={copyEmail} aria-live="polite">
             <Icon name={copied ? 'verified' : 'file'} size={16} /> {copied ? 'Copied' : 'Copy'}
           </button>

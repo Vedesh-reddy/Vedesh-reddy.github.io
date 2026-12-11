@@ -3,7 +3,7 @@ import Icon from './Icon.jsx'
 
 function Mock({ type }) {
   if (type === 'store') {
-    return <img src={`/projects/${projects[3].shots[0]}.jpg`} alt="" loading="lazy" className="mock__img" />
+    return <img src={`/projects/${projects[3].shots[0]}.webp`} alt="" loading="lazy" className="mock__img" />
   }
   if (type === 'code') {
     return (
