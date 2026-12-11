@@ -8,7 +8,7 @@ export const profile = {
   github: 'https://github.com/Vedesh-reddy',
   githubHandle: 'Vedesh-reddy',
   // Paste your LinkedIn profile URL here to show LinkedIn links across the site.
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/vedeshreddyy/',
   resume: '/Vedesh-Reddy-Janga-Resume.pdf',
   photo: '/vedesh.webp',
 }
