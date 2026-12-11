@@ -40,6 +40,12 @@ export default function ProjectModal() {
           <div className="modal__body project-modal__body" data-lenis-prevent tabIndex={0} role="region" aria-label="Case study details">
             <div className="project-modal__grid">
               <div className="project-modal__copy">
+                {p.highlight && (
+                  <p className="project-modal__highlight">
+                    <span>Key contribution</span>
+                    {p.highlight}
+                  </p>
+                )}
                 <section>
                   <h3>Overview</h3>
                   <p>{p.text}</p>

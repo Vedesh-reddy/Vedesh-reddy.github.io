@@ -60,6 +60,7 @@ export const services = [
 export const experience = [
   {
     place: 'Cloud Odyssey',
+    logo: '/logos/cloud-odyssey.png',
     current: true,
     placeFull: 'Salesforce Consulting Partner, Bengaluru',
     when: 'May 2025 – Present',
@@ -68,6 +69,7 @@ export const experience = [
   },
   {
     place: 'BITS Pilani',
+    logo: '/logos/bits-pilani.svg',
     placeFull: 'Birla Institute of Technology and Science, Pilani',
     when: 'Pursuing',
     role: 'M.Tech, Artificial Intelligence & Machine Learning',
@@ -75,6 +77,7 @@ export const experience = [
   },
   {
     place: 'VVIT',
+    logo: '/logos/vvit.svg',
     placeFull: 'Vasireddy Venkatadri International Technological University',
     when: '2021 – 2025',
     role: 'B.Tech, Information Technology',
@@ -88,6 +91,7 @@ export const experience = [
 export const projects = [
   {
     name: 'C. Krishniah Chetty',
+    highlight: 'OCAPI-based Job Services, OMS integration, storefront development and production support.',
     domain: 'ckcjewellers.com',
     url: 'https://www.ckcjewellers.com',
     category: 'Fine jewellery',
@@ -105,6 +109,7 @@ export const projects = [
   },
   {
     name: 'beYon by Titan',
+    highlight: 'A major storefront revamp completed in two weeks with AI-assisted development, without compromising code quality or security.',
     domain: 'beyon.co.in',
     url: 'https://www.beyon.co.in',
     category: 'Lab-grown diamonds',
@@ -121,6 +126,7 @@ export const projects = [
   },
   {
     name: 'Khazana Jewellery',
+    highlight: 'OMS integration, store-related functionality, PDP development, Click & Collect and production support.',
     domain: 'khazanajewellery.com',
     url: 'https://www.khazanajewellery.com',
     category: 'Gold jewellery',
@@ -138,6 +144,7 @@ export const projects = [
   },
   {
     name: 'Pothys Swarna Mahal',
+    highlight: 'Mega menu development and the store locator, listing and detail page implementations.',
     domain: 'pothysswarnamahal.com',
     url: 'https://www.pothysswarnamahal.com',
     category: 'Gold & diamond',
@@ -153,6 +160,7 @@ export const projects = [
   },
   {
     name: 'Manyavar & Mohey',
+    highlight: 'Production support: issue analysis and resolution, storefront bug fixes and maintenance.',
     domain: 'manyavar.com',
     url: 'https://www.manyavar.com',
     category: 'Ethnic wear',

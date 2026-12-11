@@ -83,6 +83,7 @@ export default function Work() {
                 <p className="work-card__cat">{p.category}</p>
                 <h3>{p.name}</h3>
                 <p className="work-card__text">{p.text}</p>
+                {p.highlight && <p className="work-card__highlight"><span>Key contribution</span>{p.highlight}</p>}
                 <ul className="chips chips--small">
                   {p.stack.map((s) => <li key={s}>{s}</li>)}
                 </ul>
