@@ -1,4 +1,5 @@
 import { profile } from '../data.js'
+import { openResume } from '../resume.js'
 import Icon from './Icon.jsx'
 import Count from './Count.jsx'
 import CertBadge from './CertBadge.jsx'
@@ -56,6 +57,9 @@ export default function Hero() {
             </div>
             <p className="hero__exp-value">~<Count value="2" /> Years</p>
             <p className="hero__exp-label">Building enterprise commerce</p>
+            <button type="button" className="hero__resume" onClick={openResume}>
+              <Icon name="file" size={16} /> View résumé <Icon name="arrow" size={14} />
+            </button>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import { aboutSkills, profile } from '../data.js'
 import Icon from './Icon.jsx'
 import Count from './Count.jsx'
+import { openResume } from '../resume.js'
 import { DashedCircle, DotGrid } from './Deco.jsx'
 
 export default function About() {
@@ -43,7 +44,7 @@ export default function About() {
           </ul>
           <div className="about__actions">
             <a className="btn btn--orange" href="#contact">Hire Me <Icon name="arrow" size={18} /></a>
-            <a className="btn btn--outline" href={profile.resume} download>Download Résumé</a>
+            <button type="button" className="btn btn--outline" onClick={openResume}><Icon name="file" size={18} /> View Résumé</button>
           </div>
         </div>
       </div>

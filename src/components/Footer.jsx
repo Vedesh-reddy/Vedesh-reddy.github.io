@@ -3,6 +3,7 @@ import Icon from './Icon.jsx'
 import CertBadge from './CertBadge.jsx'
 import Clock from './Clock.jsx'
 import { Asterisk } from './Deco.jsx'
+import { openResume } from '../resume.js'
 
 export default function Footer() {
   const links = [...navLeft, ...navRight]
@@ -26,7 +27,7 @@ export default function Footer() {
             <h3>Elsewhere</h3>
             <ul>
               <li><a href={profile.github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={14} /></a></li>
-              <li><a href={profile.resume} download>Résumé (PDF) <Icon name="arrow" size={14} /></a></li>
+              <li><button type="button" className="footer__linkbtn" onClick={openResume}>Résumé <Icon name="arrow" size={14} /></button></li>
               <li><a href={certification.certificate} target="_blank" rel="noreferrer">Certificate <Icon name="arrow" size={14} /></a></li>
               <li><a href={`mailto:${profile.email}`}>Email <Icon name="arrow" size={14} /></a></li>
             </ul>

@@ -80,7 +80,8 @@ export default function useMotion() {
 
     // Smooth scrolling.
     const lenis = new Lenis({ duration: 1.2, easing: easeOutExpo, smoothWheel: true, wheelMultiplier: 1 })
-    stops.push(() => lenis.destroy())
+    window.__lenis = lenis
+    stops.push(() => { lenis.destroy(); delete window.__lenis })
 
     const onClick = (e) => {
       const a = e.target.closest('a[href^="#"]')

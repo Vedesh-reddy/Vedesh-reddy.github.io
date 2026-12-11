@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { navLeft, navRight } from '../data.js'
 import Logo from './Logo.jsx'
+import Icon from './Icon.jsx'
+import { openResume } from '../resume.js'
 
 const all = [...navLeft, ...navRight]
 
@@ -60,6 +62,9 @@ export default function Nav() {
           <Logo />
         </a>
         <nav className="nav__links" aria-label="Primary">{all.map(link)}</nav>
+        <button type="button" className="btn btn--outline nav__resume" onClick={openResume}>
+          <Icon name="file" size={16} /> Résumé
+        </button>
         <a className="btn btn--orange nav__cta" href="#contact">Hire me</a>
         <button
           type="button"
@@ -74,6 +79,9 @@ export default function Nav() {
       </div>
       <nav id="nav-drawer" className="nav__drawer" aria-label="Mobile" hidden={!open}>
         {all.map(link)}
+        <button type="button" className="btn btn--outline" onClick={() => { setOpen(false); openResume() }}>
+          <Icon name="file" size={16} /> View résumé
+        </button>
         <a className="btn btn--orange" href="#contact" onClick={() => setOpen(false)}>Hire me</a>
       </nav>
     </header>

@@ -12,6 +12,7 @@ import WhyHire from './components/WhyHire.jsx'
 import Footer from './components/Footer.jsx'
 import useMotion from './motion.js'
 import BackToTop from './components/BackToTop.jsx'
+import ResumeModal from './components/ResumeModal.jsx'
 
 export default function App() {
   useMotion()
@@ -34,6 +35,7 @@ export default function App() {
       </main>
       <Footer />
       <BackToTop />
+      <ResumeModal />
     </>
   )
 }
