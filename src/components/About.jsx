@@ -37,7 +37,7 @@ export default function About() {
             Building <span className="accent">Storefronts</span> That Sell
           </h2>
           <p className="about__text">
-            I’m Vedesh Reddy Janga, a Salesforce Certified B2C Commerce Developer at Cloud Odyssey. I build enterprise storefronts for brands like Manyavar, beYon and C. Krishniah Chetty: the pages shoppers see, the checkout and order logic behind them, and the payment and third-party integrations that hold it together. I’ve also published 13 open-source SFCC cartridges, work in React and Node.js, and I’m pursuing an M.Tech in AI & ML at BITS Pilani.
+            I’m Vedesh Reddy Janga, a Salesforce Certified B2C Commerce Developer at Cloud Odyssey. I build and support enterprise storefronts for brands like beYon by Titan, C. Krishniah Chetty and Khazana: from a full storefront revamp shipped in two weeks to OCAPI Job Services, OMS integrations and store locator experiences. I’ve also published 13 open-source SFCC cartridges, work in React and Node.js, and I’m pursuing an M.Tech in AI & ML at BITS Pilani.
           </p>
           <ul className="chips" data-stagger="pop">
             {aboutSkills.map((s) => <li key={s}>{s}</li>)}
