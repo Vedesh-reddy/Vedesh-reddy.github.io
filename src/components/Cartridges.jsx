@@ -21,7 +21,7 @@ export default function Cartridges() {
             <p className="carts__text">
               Production-style SFRA cartridges I’ve designed and published, each with tests and illustrated docs: loyalty, wallets, marketplaces, memberships, analytics and more.
             </p>
-            <a className="btn btn--orange" href={profile.github} target="_blank" rel="noreferrer">
+            <a className="btn btn--orange" href={profile.github} target="_blank" rel="noreferrer" data-track="github_click" data-track-label="cartridges">
               <Icon name="github" size={20} /> View on GitHub
             </a>
           </div>
@@ -30,7 +30,7 @@ export default function Cartridges() {
         <ul className="carts__list" data-stagger="up">
           {cartridges.map((c) => (
             <li key={c.repo}>
-              <a className="cart-card" href={`${profile.github}/${c.repo}`} target="_blank" rel="noreferrer">
+              <a className="cart-card" href={`${profile.github}/${c.repo}`} target="_blank" rel="noreferrer" data-track="cartridge_click" data-track-label={c.repo}>
                 <span className="cart-card__icon" aria-hidden="true"><Icon name={c.icon} size={22} /></span>
                 <span className="cart-card__name">{c.name}</span>
                 <code className="cart-card__repo">{c.repo}</code>

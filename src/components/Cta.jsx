@@ -3,6 +3,7 @@ import { highlights, profile } from '../data.js'
 import Icon from './Icon.jsx'
 import { PaperPlane } from './Deco.jsx'
 import HCaptcha from '@hcaptcha/react-hcaptcha'
+import { track } from '../analytics.js'
 
 // Messages are delivered by Web3Forms (free) when VITE_WEB3FORMS_KEY is set in .env.
 // Without a key, the form falls back to opening the visitor's email app with everything filled in.
@@ -52,6 +53,7 @@ export default function Cta() {
     }
     setError('')
     setStep('details')
+    track('contact_started')
   }
 
   const mailtoHref = () => {
@@ -99,8 +101,10 @@ export default function Cta() {
       const data = await res.json().catch(() => ({}))
       if (!res.ok || data.success === false) throw new Error(data.message || 'Request failed')
       setStep('sent')
+      track('contact_sent', topic)
     } catch {
       setStep('error')
+      track('contact_failed')
     } finally {
       // Each captcha token works once, so always ask for a fresh one.
       captchaRef.current?.resetCaptcha()
@@ -129,6 +133,7 @@ export default function Cta() {
       t.remove()
     }
     setCopied(true)
+    track('email_copy')
     setTimeout(() => setCopied(false), 2000)
   }
 
@@ -144,7 +149,7 @@ export default function Cta() {
         </h2>
 
         <div data-reveal>
-        <div className={`cta__box${open ? ' is-open' : ''}`}>
+        <div className={`cta__box${open ? ' is-open' : ''}`} data-clarity-mask="true">
           {step !== 'sent' && (
             <form className="cta__form" onSubmit={next} noValidate>
               <span className="cta__mail" aria-hidden="true"><Icon name="mail" size={22} /></span>

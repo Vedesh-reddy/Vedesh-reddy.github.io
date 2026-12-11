@@ -58,10 +58,10 @@ export default function ResumeModal() {
             </p>
           </div>
           <div className="resume-modal__actions">
-            <a className="btn btn--orange" href={profile.resume} download>
+            <a className="btn btn--orange" href={profile.resume} download data-track="resume_download">
               Download PDF <Icon name="arrow" size={16} className="resume-modal__dl" />
             </a>
-            <a className="btn btn--outline" href={profile.resume} target="_blank" rel="noreferrer">
+            <a className="btn btn--outline" href={profile.resume} target="_blank" rel="noreferrer" data-track="resume_new_tab">
               Open in new tab
             </a>
             <button type="button" className="resume-modal__close" ref={closeBtn} onClick={() => setOpen(false)} aria-label="Close résumé">

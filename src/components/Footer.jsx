@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer__cta">
           <p className="footer__lead" data-reveal><Asterisk className="footer__ast" /> Have a storefront to build, fix or speed up?</p>
-          <a className="footer__email" href={`mailto:${profile.email}`} data-reveal>
+          <a className="footer__email" href={`mailto:${profile.email}`} data-reveal data-track="email_click" data-track-label="footer">
             <span>{profile.email}</span>
             <span className="footer__email-icon" aria-hidden="true"><Icon name="arrow" size={28} /></span>
           </a>
@@ -26,7 +26,7 @@ export default function Footer() {
           <div className="footer__col">
             <h3>Elsewhere</h3>
             <ul>
-              <li><a href={profile.github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={14} /></a></li>
+              <li><a href={profile.github} target="_blank" rel="noreferrer" data-track="github_click" data-track-label="footer">GitHub <Icon name="arrow" size={14} /></a></li>
               <li><button type="button" className="footer__linkbtn" onClick={openResume}>Résumé <Icon name="arrow" size={14} /></button></li>
               <li><a href={certification.certificate} target="_blank" rel="noreferrer">Certificate <Icon name="arrow" size={14} /></a></li>
               <li><a href={`mailto:${profile.email}`}>Email <Icon name="arrow" size={14} /></a></li>
@@ -50,7 +50,7 @@ export default function Footer() {
 
         <div className="footer__bottom">
           <p>© {new Date().getFullYear()} {profile.fullName}</p>
-          <p>Salesforce Commerce Cloud · React · Node.js</p>
+          <p>This site uses Microsoft Clarity to see how visitors use it. Form fields are masked.</p>
           <a href="#home" className="footer__top">Back to top <Icon name="arrow" size={14} /></a>
         </div>
       </div>

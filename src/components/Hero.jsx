@@ -47,7 +47,7 @@ export default function Hero() {
               <a className="btn btn--orange" href="#projects">
                 Projects <Icon name="arrow" size={22} />
               </a>
-              <a className="btn btn--ghost-light" href="#contact">Hire me</a>
+              <a className="btn btn--ghost-light" href="#contact" data-track="hire_me_click" data-track-label="hero">Hire me</a>
             </div>
           </div>
 

@@ -84,7 +84,7 @@ export default function Work() {
                 <ul className="chips chips--small">
                   {p.stack.map((s) => <li key={s}>{s}</li>)}
                 </ul>
-                <a className="work-card__link" href={p.url} target="_blank" rel="noreferrer">
+                <a className="work-card__link" href={p.url} target="_blank" rel="noreferrer" data-track="storefront_click" data-track-label={p.name}>
                   Visit {p.domain}
                   <span className="work-card__arrow"><Icon name="arrow" size={16} /></span>
                   <span className="sr-only"> (opens in a new tab)</span>

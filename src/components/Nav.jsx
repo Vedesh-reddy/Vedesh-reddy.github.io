@@ -65,7 +65,7 @@ export default function Nav() {
         <button type="button" className="btn btn--outline nav__resume" onClick={openResume}>
           <Icon name="file" size={16} /> Résumé
         </button>
-        <a className="btn btn--orange nav__cta" href="#contact">Hire me</a>
+        <a className="btn btn--orange nav__cta" href="#contact" data-track="hire_me_click" data-track-label="nav">Hire me</a>
         <button
           type="button"
           className="nav__toggle"
