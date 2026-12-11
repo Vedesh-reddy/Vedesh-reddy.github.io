@@ -24,6 +24,7 @@ jobs:
           fail: false
           args: >-
             --no-progress
+            --root-dir "${{ github.workspace }}/public"
             --max-retries 2
             --timeout 20
             --accept '100..=103,200..=299,403,429'
