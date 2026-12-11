@@ -19,6 +19,9 @@ export function initAnalytics() {
     t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i
     y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y)
   })(window, document, 'clarity', 'script', CLARITY_ID)
+  // Cookieless mode: no tracking cookies (and no third-party cookie warnings). Visits are still
+  // counted, recorded and heatmapped; Clarity just can't link one person's separate visits.
+  window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' })
 }
 
 // Record a custom event. `label` is stored as a session tag so you can filter recordings by it.

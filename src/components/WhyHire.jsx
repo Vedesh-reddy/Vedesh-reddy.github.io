@@ -9,7 +9,7 @@ export default function WhyHire() {
         <div className="why__visual" data-reveal="left">
           <div className="why__arch" data-parallax="0.1" aria-hidden="true" />
           <Starburst className="why__star" />
-          <img src={profile.photo} alt="" width="759" height="774" loading="lazy" />
+          <img src={profile.photo} alt="" width="759" height="774" decoding="async" />
         </div>
         <div className="why__copy" data-reveal="right">
           <h2 id="why-title" className="h-section" data-reveal="mask">

@@ -2,6 +2,15 @@
 <html lang="en" class="no-js">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Apply the saved theme (or the system preference) before first paint to avoid a flash.
+      (function () {
+        var t = null
+        try { t = localStorage.getItem('vr-theme') } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+      })()
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vedesh Reddy Janga · Salesforce Commerce Cloud Developer</title>
     <meta name="description" content="Vedesh Reddy Janga is a Salesforce Certified B2C Commerce Developer building enterprise storefronts on Salesforce Commerce Cloud, plus full-stack work in React and Node.js." />

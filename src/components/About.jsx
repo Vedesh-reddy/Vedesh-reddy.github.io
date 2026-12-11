@@ -13,7 +13,7 @@ export default function About() {
           <DashedCircle className="about__circle" />
           <div className="about__card">
             <div className="about__arch" data-parallax="0.1" aria-hidden="true" />
-            <img src={profile.photo} alt="" width="759" height="774" loading="lazy" />
+            <img src={profile.photo} alt="" width="759" height="774" decoding="async" />
           </div>
           <div className="badge badge--orange">
             <Icon name="shield" size={34} />

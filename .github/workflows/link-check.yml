@@ -1,0 +1,51 @@
+name: Weekly link check
+
+# Checks every external link in the site and résumé once a week.
+# If any link is broken, it opens a GitHub issue, and GitHub emails you about it.
+on:
+  schedule:
+    - cron: '30 3 * * 1' # Mondays 09:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          args: >-
+            --no-progress
+            --max-retries 2
+            --timeout 20
+            --accept '100..=103,200..=299,403,429'
+            --exclude 'linkedin\.com'
+            --exclude 'ntfy\.sh'
+            --exclude 'web3forms\.com'
+            --exclude 'clarity\.ms'
+            --exclude 'fonts\.(googleapis|gstatic)\.com'
+            --exclude 'schema\.org'
+            --exclude 'localhost'
+            --exclude '^mailto:'
+            --exclude '^tel:'
+            './src/**/*.js'
+            './src/**/*.jsx'
+            './index.html'
+            './resume/resume.html'
+            './public/404.html'
+
+      - name: Open an issue if links are broken
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v6
+        with:
+          title: 'Broken links found on the portfolio'
+          content-filepath: ./lychee/out.md
+          labels: broken-links

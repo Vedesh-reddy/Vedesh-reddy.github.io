@@ -3,6 +3,7 @@ import { navLeft, navRight } from '../data.js'
 import Logo from './Logo.jsx'
 import Icon from './Icon.jsx'
 import { openResume } from '../resume.js'
+import ThemeToggle from './ThemeToggle.jsx'
 
 const all = [...navLeft, ...navRight]
 
@@ -63,6 +64,7 @@ export default function Nav() {
           <span className="sr-only">, back to top</span>
         </a>
         <nav className="nav__links" aria-label="Primary">{all.map(link)}</nav>
+        <ThemeToggle />
         <button type="button" className="btn btn--outline nav__resume" onClick={openResume}>
           <Icon name="file" size={16} /> Résumé
         </button>

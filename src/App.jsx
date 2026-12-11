@@ -6,6 +6,7 @@ import Services from './components/Services.jsx'
 import Experience from './components/Experience.jsx'
 import Work from './components/Work.jsx'
 import Cartridges from './components/Cartridges.jsx'
+import Notes from './components/Notes.jsx'
 import Stack from './components/Stack.jsx'
 import Cta from './components/Cta.jsx'
 import WhyHire from './components/WhyHire.jsx'
@@ -30,6 +31,7 @@ export default function App() {
         <Experience />
         <Work />
         <Cartridges />
+        <Notes />
         <Stack />
         <Cta />
         <WhyHire />

@@ -66,7 +66,7 @@ export default function ProjectModal() {
               <div className="project-modal__shots">
                 {p.shots.map((s) => (
                   <figure key={s}>
-                    <img src={`/projects/${s}.webp`} alt={`${p.name} ${label(s).toLowerCase()}`} loading="lazy" width="1280" height="800" />
+                    <img src={`/projects/${s}.webp`} alt={`${p.name} ${label(s).toLowerCase()}`} decoding="async" width="1280" height="800" />
                     <figcaption>{label(s)}</figcaption>
                   </figure>
                 ))}

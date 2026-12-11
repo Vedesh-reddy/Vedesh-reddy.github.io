@@ -5,7 +5,7 @@ export default function CertBadge({ variant = 'hero' }) {
   if (variant === 'footer') {
     return (
       <div className="cert cert--footer">
-        <img src={c.badge} alt="Salesforce Certified B2C Commerce Developer badge" width="72" height="70" loading="lazy" />
+        <img src={c.badge} alt="Salesforce Certified B2C Commerce Developer badge" width="72" height="70" decoding="async" />
         <div>
           <p className="cert__issuer">{c.issuer}</p>
           <p className="cert__title">{c.title}</p>
